@@ -1,0 +1,26 @@
+# Changelog
+
+## 0.1.0 - 2026-07-15
+
+Initial release. A sliding-window rate limiter for asynchronous operations.
+
+### What it does
+
+Caps how many operations may run within any rolling window of time. `await throttle.wait()` resolves as soon as a slot is available, consuming it at that moment.
+
+### Features
+
+- **Sliding window**, not fixed buckets. Activity expires continuously, so a burst at the end of one window does not immediately get a fresh allowance at an arbitrary boundary.
+- **Configuration**: `count` (slots per window, default `1`), `duration` (window length in milliseconds, default `1000`), and `durationBuffer` (default `13` ms).
+- **Fair ordering.** Queued waits resolve in the order requested.
+- **Cancelable.** A pending wait can be aborted with an `AbortSignal`, a `timeout`, or the returned promise's own `cancel({ reason, signal })`. Rejections are `isotropic-error` instances named `AbortError`, `CanceledError`, `DisposedError`, or `TimeoutError`. A canceled wait consumes no slot.
+- **`tryWait()`** consumes a slot immediately and synchronously, or reports that none is free, without queueing.
+- **`mark()`** records consumption that happened outside the throttle, so local accounting can be reconciled with a remote limit.
+- **`using` support** via `Symbol.dispose`, which releases the timer and settles any pending waits.
+- Invalid options throw an `isotropic-error` named `ArgumentError`.
+- Ships as native ES modules. There is no CommonJS entry point.
+- Recommends `node ^26.5.0` / `npm ^11.17.0`. Uses the global `Temporal` object, so it may not work with older engines without a polyfill.
+
+### Dependencies
+
+`isotropic-error`, `isotropic-later`, `isotropic-make`, `isotropic-timeout-cancel`.
