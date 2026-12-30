@@ -1,5 +1,23 @@
 # isotropic-throttle Changelog
 
+## 0.1.2 - 2026-12-29
+
+### Fixed
+
+**Disposing a throttle removes its abort listeners.** The listeners stayed attached to every signal that was given to `cancelAll`, so a signal that outlived the throttle kept it in memory.
+
+**The `timeout` of `wait` works with long and calendar durations.** A `timeout` over 24.8 days elapsed immediately, and a `Temporal.Duration` with weeks, months, or years threw a `RangeError`. The fix comes from `isotropic-timeout-cancel` `~0.1.2`.
+
+### Changed
+
+- Depends on `isotropic-cancel`, which keeps track of the abort listeners.
+- The README has badges now, and its license link is fixed.
+- Recommends `node ^26.15.1` / `npm ^11.21.3`.
+
+### Internal
+
+- The `lint` script includes `package.json`.
+
 ## 0.1.1 - 2026-08-23
 
 ### Changed

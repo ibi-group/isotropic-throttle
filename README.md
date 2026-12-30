@@ -1,9 +1,9 @@
 # isotropic-throttle
 
-[npm version](https://www.npmjs.com/package/isotropic-throttle)
-[License](https://github.com/ibi-group/isotropic-throttle/blob/main/LICENSE)
-
-
+[![npm version](https://img.shields.io/npm/v/isotropic-throttle.svg)](https://www.npmjs.com/package/isotropic-throttle)
+[![License](https://img.shields.io/npm/l/isotropic-throttle.svg)](https://github.com/ibi-group/isotropic-throttle/blob/main/LICENSE.md)
+![](https://img.shields.io/badge/tests-passing-brightgreen.svg)
+![](https://img.shields.io/badge/coverage-100%25-brightgreen.svg)
 
 A sliding-window rate limiter that makes asynchronous code wait until the appropriate time to continue.
 
@@ -180,7 +180,7 @@ import _throttle from 'isotropic-throttle';
 
 ### Releasing a Throttle
 
-A throttle that has queued waits keeps an internal timer running. Disposing the throttle releases that timer and rejects any pending waits with a `DisposedError`. The `using` declaration disposes automatically at the end of the scope:
+A throttle that has queued waits keeps an internal timer running. Disposing the throttle releases that timer, rejects any pending waits with a `DisposedError`, and stops listening to every signal that was given to `cancelAll`. The `using` declaration disposes automatically at the end of the scope:
 
 ```javascript
 import _throttle from 'isotropic-throttle';
