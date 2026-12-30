@@ -1,5 +1,6 @@
 import _chai from 'isotropic-dev-dependencies/lib/chai.js';
 import _Error from 'isotropic-error';
+import _events from 'node:events';
 import _later from 'isotropic-later';
 import _test from 'node:test';
 import _Throttle from '../lib/throttle.js';
@@ -661,6 +662,22 @@ _test.describe('throttle', () => {
             _chai.expect(error).to.be.an.instanceof(_Error);
             _chai.expect(error).to.have.property('name', 'DisposedError');
         });
+    });
+
+    _test.it('should stop listening to abort signals on dispose', () => {
+        const abortController = new AbortController();
+
+        {
+            using throttle = _Throttle();
+
+            throttle.cancelAll({
+                signal: abortController.signal
+            });
+
+            _chai.expect(_events.getEventListeners(abortController.signal, 'abort')).to.have.lengthOf(1);
+        }
+
+        _chai.expect(_events.getEventListeners(abortController.signal, 'abort')).to.have.lengthOf(0);
     });
 
     _test.it('should be a no-op to dispose an idle throttle', () => {
